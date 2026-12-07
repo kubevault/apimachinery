@@ -15470,25 +15470,18 @@ spec:
                 type: array
               distributed:
                 description: |-
-                  Distributed, if set true, deploys Vault across the data centers (clusters) named by
-                  the PlacementPolicy referenced in spec.podTemplate.spec.podPlacementPolicy, using a
-                  CattleSet (apps.k8s.appscode.com/v1) instead of a StatefulSet. Every Member data
-                  center runs spec.replicas Vault pods, all unsealed (hot standby); the active Vault
-                  node follows the primary-DC Lease named by the PlacementPolicy's failoverPolicy.
-                  Requires the PostgreSQL storage backend with HA enabled, reachable from every
-                  Member data center.
-                  Immutable.
+                  Distributed, if true, deploys Vault as a CattleSet across the data centers of the
+                  PlacementPolicy in spec.podTemplate.spec.podPlacementPolicy.
+                  Requires PostgreSQL storage with HA enabled. Immutable.
                 type: boolean
               distributedConfig:
-                description: |-
-                  DistributedConfig tunes the multi data center deployment.
-                  Must not be set unless Distributed is true.
+                description: 'DistributedConfig configures a distributed VaultServer.
+                  Requires distributed: true.'
                 properties:
                   gslb:
                     description: |-
-                      GSLB, when set, maintains a global DNS name that follows the active data center,
-                      and the AppBinding uses it. Optional: without it, clients on the KubeSlice use the
-                      exported Service name.
+                      GSLB, if set, maintains a global DNS name, used by the AppBinding, that follows
+                      the active data center.
                     properties:
                       host:
                         description: Host is the DNS name clients use to reach Vault.

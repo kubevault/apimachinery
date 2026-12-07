@@ -24527,12 +24527,12 @@ func schema_apimachinery_apis_kubevault_v1alpha2_DistributedConfig(ref common.Re
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
 			SchemaProps: spec.SchemaProps{
-				Description: "DistributedConfig holds the optional settings of a distributed (multi data center) VaultServer. The workload kind, the ActivePassive topology, the standby replica count (always spec.replicas), the exported Service and the Lease Vault follows are derived by the operator and are intentionally not configurable here.",
+				Description: "DistributedConfig holds the optional settings of a distributed VaultServer.",
 				Type:        []string{"object"},
 				Properties: map[string]spec.Schema{
 					"gslb": {
 						SchemaProps: spec.SchemaProps{
-							Description: "GSLB, when set, maintains a global DNS name that follows the active data center, and the AppBinding uses it. Optional: without it, clients on the KubeSlice use the exported Service name.",
+							Description: "GSLB, if set, maintains a global DNS name, used by the AppBinding, that follows the active data center.",
 							Ref:         ref("kubevault.dev/apimachinery/apis/kubevault/v1alpha2.DistributedGSLB"),
 						},
 					},
@@ -27027,14 +27027,14 @@ func schema_apimachinery_apis_kubevault_v1alpha2_VaultServerSpec(ref common.Refe
 					},
 					"distributed": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Distributed, if set true, deploys Vault across the data centers (clusters) named by the PlacementPolicy referenced in spec.podTemplate.spec.podPlacementPolicy, using a CattleSet (apps.k8s.appscode.com/v1) instead of a StatefulSet. Every Member data center runs spec.replicas Vault pods, all unsealed (hot standby); the active Vault node follows the primary-DC Lease named by the PlacementPolicy's failoverPolicy. Requires the PostgreSQL storage backend with HA enabled, reachable from every Member data center. Immutable.",
+							Description: "Distributed, if true, deploys Vault as a CattleSet across the data centers of the PlacementPolicy in spec.podTemplate.spec.podPlacementPolicy. Requires PostgreSQL storage with HA enabled. Immutable.",
 							Type:        []string{"boolean"},
 							Format:      "",
 						},
 					},
 					"distributedConfig": {
 						SchemaProps: spec.SchemaProps{
-							Description: "DistributedConfig tunes the multi data center deployment. Must not be set unless Distributed is true.",
+							Description: "DistributedConfig configures a distributed VaultServer. Requires distributed: true.",
 							Ref:         ref("kubevault.dev/apimachinery/apis/kubevault/v1alpha2.DistributedConfig"),
 						},
 					},

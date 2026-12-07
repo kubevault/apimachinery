@@ -161,9 +161,6 @@ const (
 	LabelDCDRVaultServerName      = "dcdr.kubevault.com/vaultserver-name"
 	LabelDCDRVaultServerNamespace = "dcdr.kubevault.com/vaultserver-namespace"
 	LabelDCDRPurpose              = "dcdr.kubevault.com/purpose"
-
-	// LabelDCDRPod is the per-pod label, valued <pod>-<dc>, that the per-pod Service selects.
-	LabelDCDRPod = "vaultserver.kubevault.com/pod"
 )
 
 const (

@@ -85,43 +85,38 @@ func (v VaultServer) AppBindingName() string {
 	return v.Name
 }
 
-// IsDistributed reports whether the VaultServer runs across data centers (CattleSet).
+// IsDistributed reports whether the VaultServer runs across data centers.
 func (v VaultServer) IsDistributed() bool {
 	return v.Spec.Distributed
 }
 
-// DCDRSiteConfigMapName is the per-cluster ConfigMap shipped to every Member cluster of
-// a distributed VaultServer; key "dc" holds that cluster's name.
+// DCDRSiteConfigMapName returns the name of the per-cluster ConfigMap whose "dc" key holds the cluster name.
 func (v VaultServer) DCDRSiteConfigMapName() string {
 	return meta_util.NameWithSuffix(v.Name, "site")
 }
 
-// DCDRGuardTokenSecretName is the Secret holding the guard's step-down token.
+// DCDRGuardTokenSecretName returns the name of the Secret holding the guard's step-down token.
 func (v VaultServer) DCDRGuardTokenSecretName() string {
 	return meta_util.NameWithSuffix(v.Name, "dc-dr-guard-token")
 }
 
-// DCDRInternalServiceName is the headless Service shipped only to data center dc.
+// DCDRInternalServiceName returns the name of the headless Service for data center dc.
 func (v VaultServer) DCDRInternalServiceName(dc string) string {
 	return meta_util.NameWithSuffix(v.ServiceName(VaultServerServiceInternal), dc)
 }
 
-// DCDRNameHash is a short hash of the VaultServer's namespace and name. Names
-// built from both live outside the VaultServer's namespace (OCM cluster
-// namespaces, the marker namespace), where joining the two with "-" is
-// ambiguous ("a"/"b-c" and "a-b"/"c"); the hash keeps them unique.
+// DCDRNameHash returns a short hash of namespace/name that keeps names outside the VaultServer namespace unique.
 func (v VaultServer) DCDRNameHash() string {
 	h := sha256.Sum256([]byte(v.Namespace + "/" + v.Name))
 	return hex.EncodeToString(h[:])[:8]
 }
 
-// DCDRManifestWorkName is the name of a companion ManifestWork, in the OCM cluster
-// namespace on the hub, for the given purpose.
+// DCDRManifestWorkName returns the name of the companion ManifestWork for purpose.
 func (v VaultServer) DCDRManifestWorkName(purpose string) string {
 	return fmt.Sprintf("%s-%s-%s", v.Name, v.DCDRNameHash(), purpose)
 }
 
-// DCDRManifestWorkLabels are the labels of every companion ManifestWork.
+// DCDRManifestWorkLabels returns the labels of a companion ManifestWork.
 func (v VaultServer) DCDRManifestWorkLabels(purpose string) map[string]string {
 	l := map[string]string{
 		apis.LabelDCDRVaultServerName:      v.Name,

@@ -178,31 +178,21 @@ type VaultServerSpec struct {
 	// +optional
 	RelayTemplate *VaultRelayTemplate `json:"relayTemplate,omitempty"`
 
-	// Distributed, if set true, deploys Vault across the data centers (clusters) named by
-	// the PlacementPolicy referenced in spec.podTemplate.spec.podPlacementPolicy, using a
-	// CattleSet (apps.k8s.appscode.com/v1) instead of a StatefulSet. Every Member data
-	// center runs spec.replicas Vault pods, all unsealed (hot standby); the active Vault
-	// node follows the primary-DC Lease named by the PlacementPolicy's failoverPolicy.
-	// Requires the PostgreSQL storage backend with HA enabled, reachable from every
-	// Member data center.
-	// Immutable.
+	// Distributed, if true, deploys Vault as a CattleSet across the data centers of the
+	// PlacementPolicy in spec.podTemplate.spec.podPlacementPolicy.
+	// Requires PostgreSQL storage with HA enabled. Immutable.
 	// +optional
 	Distributed bool `json:"distributed,omitempty"`
 
-	// DistributedConfig tunes the multi data center deployment.
-	// Must not be set unless Distributed is true.
+	// DistributedConfig configures a distributed VaultServer. Requires distributed: true.
 	// +optional
 	DistributedConfig *DistributedConfig `json:"distributedConfig,omitempty"`
 }
 
-// DistributedConfig holds the optional settings of a distributed (multi data center)
-// VaultServer. The workload kind, the ActivePassive topology, the standby replica count
-// (always spec.replicas), the exported Service and the Lease Vault follows are derived
-// by the operator and are intentionally not configurable here.
+// DistributedConfig holds the optional settings of a distributed VaultServer.
 type DistributedConfig struct {
-	// GSLB, when set, maintains a global DNS name that follows the active data center,
-	// and the AppBinding uses it. Optional: without it, clients on the KubeSlice use the
-	// exported Service name.
+	// GSLB, if set, maintains a global DNS name, used by the AppBinding, that follows
+	// the active data center.
 	// +optional
 	GSLB *DistributedGSLB `json:"gslb,omitempty"`
 

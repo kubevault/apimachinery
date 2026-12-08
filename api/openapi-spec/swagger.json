@@ -16512,10 +16512,6 @@
       "description": "DistributedConfig holds the optional settings of a distributed VaultServer.",
       "type": "object",
       "properties": {
-        "gslb": {
-          "description": "GSLB, if set, maintains a global DNS name, used by the AppBinding, that follows the active data center.",
-          "$ref": "#/definitions/dev.kubevault.apimachinery.apis.kubevault.v1alpha2.DistributedGSLB"
-        },
         "rolloutOrder": {
           "description": "RolloutOrder sequences the data centers during a pod template change. Defaults to StandbyFirst.",
           "type": "string"
@@ -16527,25 +16523,6 @@
             "default": {},
             "$ref": "#/definitions/dev.kubevault.apimachinery.apis.kubevault.v1alpha2.SitePatch"
           }
-        }
-      }
-    },
-    "dev.kubevault.apimachinery.apis.kubevault.v1alpha2.DistributedGSLB": {
-      "description": "DistributedGSLB configures the global DNS record of a distributed VaultServer.",
-      "type": "object",
-      "required": [
-        "host"
-      ],
-      "properties": {
-        "host": {
-          "description": "Host is the DNS name clients use to reach Vault.",
-          "type": "string",
-          "default": ""
-        },
-        "ttlSeconds": {
-          "description": "TTLSeconds is the TTL of the DNS record.",
-          "type": "integer",
-          "format": "int32"
         }
       }
     },

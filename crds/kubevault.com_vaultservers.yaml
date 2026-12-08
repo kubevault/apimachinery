@@ -15478,21 +15478,6 @@ spec:
                 description: 'DistributedConfig configures a distributed VaultServer.
                   Requires distributed: true.'
                 properties:
-                  gslb:
-                    description: |-
-                      GSLB, if set, maintains a global DNS name, used by the AppBinding, that follows
-                      the active data center.
-                    properties:
-                      host:
-                        description: Host is the DNS name clients use to reach Vault.
-                        type: string
-                      ttlSeconds:
-                        description: TTLSeconds is the TTL of the DNS record.
-                        format: int32
-                        type: integer
-                    required:
-                    - host
-                    type: object
                   rolloutOrder:
                     description: |-
                       RolloutOrder sequences the data centers during a pod template change.

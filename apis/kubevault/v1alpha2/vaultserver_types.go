@@ -191,11 +191,6 @@ type VaultServerSpec struct {
 
 // DistributedConfig holds the optional settings of a distributed VaultServer.
 type DistributedConfig struct {
-	// GSLB, if set, maintains a global DNS name, used by the AppBinding, that follows
-	// the active data center.
-	// +optional
-	GSLB *DistributedGSLB `json:"gslb,omitempty"`
-
 	// SitePatches are strategic merge patches applied to the rendered Deployment of a
 	// named cluster. They cannot change replicas or selector.
 	// +optional
@@ -205,16 +200,6 @@ type DistributedConfig struct {
 	// Defaults to StandbyFirst.
 	// +optional
 	RolloutOrder RolloutOrder `json:"rolloutOrder,omitempty"`
-}
-
-// DistributedGSLB configures the global DNS record of a distributed VaultServer.
-type DistributedGSLB struct {
-	// Host is the DNS name clients use to reach Vault.
-	Host string `json:"host"`
-
-	// TTLSeconds is the TTL of the DNS record.
-	// +optional
-	TTLSeconds *int32 `json:"ttlSeconds,omitempty"`
 }
 
 // SitePatch is a patch applied to the objects rendered for one cluster.

@@ -465,7 +465,6 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		"kubevault.dev/apimachinery/apis/kubevault/v1alpha2.ConsulSpec":                    schema_apimachinery_apis_kubevault_v1alpha2_ConsulSpec(ref),
 		"kubevault.dev/apimachinery/apis/kubevault/v1alpha2.CouchDBSpec":                   schema_apimachinery_apis_kubevault_v1alpha2_CouchDBSpec(ref),
 		"kubevault.dev/apimachinery/apis/kubevault/v1alpha2.DistributedConfig":             schema_apimachinery_apis_kubevault_v1alpha2_DistributedConfig(ref),
-		"kubevault.dev/apimachinery/apis/kubevault/v1alpha2.DistributedGSLB":               schema_apimachinery_apis_kubevault_v1alpha2_DistributedGSLB(ref),
 		"kubevault.dev/apimachinery/apis/kubevault/v1alpha2.DynamoDBSpec":                  schema_apimachinery_apis_kubevault_v1alpha2_DynamoDBSpec(ref),
 		"kubevault.dev/apimachinery/apis/kubevault/v1alpha2.EtcdSpec":                      schema_apimachinery_apis_kubevault_v1alpha2_EtcdSpec(ref),
 		"kubevault.dev/apimachinery/apis/kubevault/v1alpha2.FileSpec":                      schema_apimachinery_apis_kubevault_v1alpha2_FileSpec(ref),
@@ -24530,12 +24529,6 @@ func schema_apimachinery_apis_kubevault_v1alpha2_DistributedConfig(ref common.Re
 				Description: "DistributedConfig holds the optional settings of a distributed VaultServer.",
 				Type:        []string{"object"},
 				Properties: map[string]spec.Schema{
-					"gslb": {
-						SchemaProps: spec.SchemaProps{
-							Description: "GSLB, if set, maintains a global DNS name, used by the AppBinding, that follows the active data center.",
-							Ref:         ref("kubevault.dev/apimachinery/apis/kubevault/v1alpha2.DistributedGSLB"),
-						},
-					},
 					"sitePatches": {
 						SchemaProps: spec.SchemaProps{
 							Description: "SitePatches are strategic merge patches applied to the rendered Deployment of a named cluster. They cannot change replicas or selector.",
@@ -24561,36 +24554,7 @@ func schema_apimachinery_apis_kubevault_v1alpha2_DistributedConfig(ref common.Re
 			},
 		},
 		Dependencies: []string{
-			"kubevault.dev/apimachinery/apis/kubevault/v1alpha2.DistributedGSLB", "kubevault.dev/apimachinery/apis/kubevault/v1alpha2.SitePatch"},
-	}
-}
-
-func schema_apimachinery_apis_kubevault_v1alpha2_DistributedGSLB(ref common.ReferenceCallback) common.OpenAPIDefinition {
-	return common.OpenAPIDefinition{
-		Schema: spec.Schema{
-			SchemaProps: spec.SchemaProps{
-				Description: "DistributedGSLB configures the global DNS record of a distributed VaultServer.",
-				Type:        []string{"object"},
-				Properties: map[string]spec.Schema{
-					"host": {
-						SchemaProps: spec.SchemaProps{
-							Description: "Host is the DNS name clients use to reach Vault.",
-							Default:     "",
-							Type:        []string{"string"},
-							Format:      "",
-						},
-					},
-					"ttlSeconds": {
-						SchemaProps: spec.SchemaProps{
-							Description: "TTLSeconds is the TTL of the DNS record.",
-							Type:        []string{"integer"},
-							Format:      "int32",
-						},
-					},
-				},
-				Required: []string{"host"},
-			},
-		},
+			"kubevault.dev/apimachinery/apis/kubevault/v1alpha2.SitePatch"},
 	}
 }
 
